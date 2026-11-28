@@ -24,6 +24,7 @@ if (process.platform === 'linux' && (!selected.length || selected.includes('aura
 }
 const built = await build({ entryPoints: [join(root, 'src/data/projects.ts')], bundle: true, write: false, format: 'esm' });
 const { projects } = await import(`data:text/javascript;base64,${Buffer.from(built.outputFiles[0].text).toString('base64')}`);
+const { defaultSelection, pricePizza, money } = await import('../public/demos/pizza/builder.js');
 const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 let textFont = 'Vazirmatn, Noto Sans Arabic, sans-serif';
 const text = (value, x, y, size, color, weight = 400, anchor = 'start', family = textFont) => `<text x="${x}" y="${y}" font-family="${escape(family)}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}" direction="${/[\u0600-\u06ff]/.test(value) ? 'rtl' : 'ltr'}" unicode-bidi="plaintext">${escape(value)}</text>`;
@@ -153,6 +154,28 @@ for (const [index, project] of projects.entries()) {
       +button(1290,655,cta,'#253a80','#fffdf8')
       +text(project.highlights[0],1290,783,20,muted)
       +`<path d="M1300 226l12 12-12 12-12-12zM118 822l12 12-12 12-12-12z" fill="${accent}"/>`;
+  } else if (layout === 'pizza') {
+    const selection = defaultSelection();
+    const pricing = pricePizza(selection);
+    const optionChip = (x, y, width, label, selected = false) => rect(x,y,width,44,selected?'#c94732':'#fffaf3',10,`stroke="${selected?'#c94732':'#2b20181c'}"`)+text(label,x+width/2,y+29,13,selected?'#fff8ed':muted,600,'middle');
+    content = rect(110,206,720,600,'#171311',30)
+      +rect(126,222,688,568,'none',22,`stroke="#efc47d" stroke-opacity=".16"`)
+      +text('پیش‌نمایش زندهٔ سه‌بعدی',790,253,12,'#b9d39b',600,'end')
+      +await photo('/demos/pizza/assets/img/pizza-poster.webp',204,245,532,532)
+      +rect(344,755,252,34,'#ffffff0d',17)+text('۳۰ سانتی‌متر · خمیر کلاسیک',470,778,11,'#ddccb8',500,'middle')
+      +text('آشپزخانهٔ تو، پیتزای تو',1290,265,17,accent,600)
+      +text('پیتزا رو',1290,346,61,ink,850)
+      +text('خودت بچین.',1290,420,61,accent,850)
+      +text('اندازه، خمیر و موادش را انتخاب کن.',1290,470,16,muted)
+      +text('اندازه',1290,530,12,ink,700)
+      +optionChip(1056,545,78,'کوچک')+optionChip(1142,545,78,'متوسط',true)+optionChip(1228,545,78,'بزرگ')
+      +text('خمیر و سس',1290,632,12,ink,700)
+      +optionChip(1056,647,78,'کلاسیک',true)+optionChip(1142,647,78,'نازک')+optionChip(1228,647,78,'پنیری')
+      +text('مواد دلخواه',1290,734,12,ink,700)
+      +optionChip(1056,749,78,'پپرونی',true)+optionChip(1142,749,78,'قارچ',true)+optionChip(1228,749,78,'زیتون')
+      +rect(968,814,336,70,'#fffaf3',16,`stroke="#2b20181c"`)
+      +text('جمع سفارش',992,841,10,muted)+text(`${money(pricing.total)} تومان`,992,870,22,accent,800)
+      +rect(1170,832,112,38,accent,10)+text('سفارش پیتزا',1226,857,11,'#fff8ed',650,'middle');
   } else if (layout === 'festival') {
     const waves = Array.from({length:13},(_,i)=>`<path d="M120 ${370+i*24}Q430 ${150+i*34} 755 ${440+i*16}" fill="none" stroke="${i%2?accent:'#21e5ff'}" stroke-opacity=".4"/>`).join('');
     content = await photo(mainImage,110,210,765,592)
@@ -191,7 +214,7 @@ for (const [index, project] of projects.entries()) {
   await writeFile(join(root,output),bytes);
   const upstream = JSON.parse(await readFile(join(root, `public${project.url}assets/ATTRIBUTION.json`),'utf8'));
   const sources = [...used].map((path) => ({ path, ...upstream.find((row) => basename(row.file) === basename(path)) }));
-  const row = { out:output,file:`${project.id}.webp`,demo:project.id,title:`طرح گرافیکی رابط ${project.title.split('؛')[0]}`,artist:`persianbotyar (layout); ${[...new Set(sources.map(s=>s.artist))].join('; ')}`,license:[...new Set(sources.map(s=>s.license).filter(Boolean))].join(' / ') || undefined,source:sources[0]?.source,origin:sources.every((s)=>s.origin==='generated')?'generated':sources.every((s)=>s.origin==='rendered')?'rendered':sources.every((s)=>s.origin==='original')?'original':undefined,derivedFrom:[...used].map(path=>`public${path}`),sources,width:1200,height:800,bytes:bytes.length,format:'webp',generator:'scripts/generate-previews.mjs' };
+  const row = { out:output,file:`${project.id}.webp`,demo:project.id,title:`طرح گرافیکی رابط ${project.title.split('؛')[0]}`,artist:['persianbotyar (layout)',...new Set(sources.map(s=>s.artist).filter(Boolean))].join('; '),license:[...new Set(sources.map(s=>s.license).filter(Boolean))].join(' / ') || undefined,source:sources[0]?.source,origin:sources.length?(sources.every((s)=>s.origin==='generated')?'generated':sources.every((s)=>s.origin==='rendered')?'rendered':sources.every((s)=>s.origin==='original')?'original':undefined):'original',derivedFrom:[...used].map(path=>`public${path}`),sources,width:1200,height:800,bytes:bytes.length,format:'webp',generator:'scripts/generate-previews.mjs' };
   credits = credits.filter((item)=>item.out!==output); credits.push(row); manifest.push(row);
   console.log(`${project.id}: ${Math.round(bytes.length/1024)} KB`);
   document.defaultView.close();

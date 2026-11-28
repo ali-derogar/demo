@@ -15,9 +15,11 @@
     "sync:images": "node scripts/sync-images.mjs",
     "check:site": "node scripts/check-site.mjs",
     "generate:previews": "node scripts/generate-previews.mjs",
-    "predev": "node scripts/build-roban-scene.mjs && node scripts/build-aura-scene.mjs && node scripts/build-vector-scene.mjs",
-    "prebuild": "node scripts/build-roban-scene.mjs && node scripts/build-aura-scene.mjs && node scripts/build-vector-scene.mjs",
-    "build:scene": "node scripts/build-roban-scene.mjs && node scripts/build-aura-scene.mjs && node scripts/build-vector-scene.mjs"
+    "build:pizza-scene": "node scripts/build-pizza-scene.mjs",
+    "generate:pizza-poster": "node scripts/render-pizza-poster.mjs",
+    "predev": "node scripts/build-roban-scene.mjs && node scripts/build-aura-scene.mjs && node scripts/build-vector-scene.mjs && node scripts/build-pizza-scene.mjs",
+    "prebuild": "node scripts/build-roban-scene.mjs && node scripts/build-aura-scene.mjs && node scripts/build-vector-scene.mjs && node scripts/build-pizza-scene.mjs",
+    "build:scene": "node scripts/build-roban-scene.mjs && node scripts/build-aura-scene.mjs && node scripts/build-vector-scene.mjs && node scripts/build-pizza-scene.mjs"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "^5.3.0",

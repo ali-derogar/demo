@@ -51,6 +51,9 @@ for (const slug of DEMOS) {
   if (slug === 'vector') for (const file of ['app.js', 'products.js', 'scene.js']) {
     if (!(await exists(join(dir, file)))) problems.push(`vector: ${file} در خروجی build نیست`);
   }
+  if (slug === 'pizza') for (const file of ['app.js', 'assets/pizza-scene.js', 'assets/img/pizza-poster.webp', 'assets/Three-LICENSE.txt']) {
+    if (!(await exists(join(dir, file)))) problems.push(`pizza: ${file} در خروجی build نیست`);
+  }
   if (slug === 'vector') {
     try {
       const manifest = JSON.parse(await readFile(join(dir, 'assets/collection/ATTRIBUTION.json'), 'utf8'));

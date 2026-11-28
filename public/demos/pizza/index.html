@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3eee5">
+  <title>پیتزاپز — پیتزا به سلیقهٔ تو</title>
+  <meta name="description" content="پیتزای خودت را بساز؛ اندازه، خمیر، سس، پنیر و مواد دلخواهت را انتخاب کن و قیمت را همان لحظه ببین.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="../shared/navigation.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body data-demo="pizza">
+  <a class="skip-link" href="#builder">رفتن به ساخت پیتزا</a>
+  <nav class="demo-return" aria-label="بازگشت به گالری">
+    <a class="demo-return__link" href="/#demos">↗ بازگشت به صفحه اصلی</a>
+    <span class="demo-return__brand">نمونه‌کار پیتزاپز</span>
+  </nav>
+
+  <header class="site-header">
+    <a class="brand" href="#builder" aria-label="پیتزاپز، ساخت پیتزا">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 10c12-8 27-5 33 5L24 43 8 10Z" fill="currentColor"/>
+        <path d="M9 12c11-6 23-4 29 4" fill="none" stroke="#17110e" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="21" cy="19" r="3" fill="#17110e"/><circle cx="29" cy="25" r="3" fill="#17110e"/><circle cx="19" cy="31" r="2.5" fill="#17110e"/>
+      </svg>
+      <span>پیتزاپز<small>فقط پیتزا، اما به سلیقهٔ تو</small></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a href="#builder">ساخت پیتزا</a>
+      <a href="#summary">قیمت و سفارش</a>
+    </nav>
+    <a class="header-cta" href="#summary">سفارش پیتزا <span aria-hidden="true">↙</span></a>
+  </header>
+
+  <main id="home">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span> آشپزخانهٔ تو، پیتزای تو</p>
+        <h1 id="page-title">پیتزا رو<br><em>خودت بچین.</em></h1>
+        <p>اندازه، خمیر و موادش را انتخاب کن. قیمت هم همان لحظه کنار پیتزای تو می‌ماند.</p>
+      </div>
+      <div class="intro-side">
+        <div class="intro-stamp" aria-hidden="true">
+          <span>ساخته‌شده</span>
+          <strong>با سلیقهٔ تو</strong>
+          <small>PIZZAPZ / 01</small>
+        </div>
+        <p class="intro-index"><span>۰۱</span> انتخاب کن <i></i> <span>۰۲</span> ببین <i></i> <span>۰۳</span> سفارش بده</p>
+      </div>
+    </section>
+
+    <section class="builder" id="builder" aria-labelledby="builder-title">
+      <h2 id="builder-title" class="sr-only">ساخت پیتزا</h2>
+      <div class="builder-grid">
+        <form class="options" id="pizza-form" autocomplete="off">
+          <fieldset class="option-group size-group">
+            <legend><span class="step-number">۰۱</span> اندازهٔ پیتزا</legend>
+            <div class="size-options">
+              <label class="option-card size-card">
+                <input type="radio" name="size" value="small">
+                <span class="size-visual size-visual--small" aria-hidden="true"></span>
+                <span class="option-copy"><strong>کوچک</strong><small>۲۴ سانتی‌متر</small></span>
+                <span class="option-price">۲۸۹٬۰۰۰ <small>تومان</small></span>
+              </label>
+              <label class="option-card size-card">
+                <input type="radio" name="size" value="medium" checked>
+                <span class="size-visual size-visual--medium" aria-hidden="true"></span>
+                <span class="option-copy"><strong>متوسط</strong><small>۳۰ سانتی‌متر</small></span>
+                <span class="option-price">۳۵۹٬۰۰۰ <small>تومان</small></span>
+              </label>
+              <label class="option-card size-card">
+                <input type="radio" name="size" value="large">
+                <span class="size-visual size-visual--large" aria-hidden="true"></span>
+                <span class="option-copy"><strong>بزرگ</strong><small>۳۶ سانتی‌متر</small></span>
+                <span class="option-price">۴۲۹٬۰۰۰ <small>تومان</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="option-group">
+            <legend><span class="step-number">۰۲</span> خمیر و سس</legend>
+            <div class="compact-options" data-group="dough">
+              <label class="option-card compact-card">
+                <input type="radio" name="dough" value="classic" checked>
+                <span class="option-copy"><strong>خمیر کلاسیک</strong><small>لبهٔ نرم و برشته</small></span>
+                <span class="option-price">بدون هزینه</span>
+              </label>
+              <label class="option-card compact-card">
+                <input type="radio" name="dough" value="thin">
+                <span class="option-copy"><strong>خمیر نازک</strong><small>باریک و ترد</small></span>
+                <span class="option-price">بدون هزینه</span>
+              </label>
+              <label class="option-card compact-card">
+                <input type="radio" name="dough" value="stuffed">
+                <span class="option-copy"><strong>خمیر پنیری</strong><small>لبهٔ پُر از پنیر</small></span>
+                <span class="option-price">+۳۵٬۰۰۰ <small>تومان</small></span>
+              </label>
+            </div>
+            <div class="compact-options sauce-options" data-group="sauce">
+              <label class="option-card compact-card sauce-card">
+                <input type="radio" name="sauce" value="tomato" checked>
+                <span class="sauce-swatch sauce-swatch--tomato" aria-hidden="true"></span>
+                <span class="option-copy"><strong>سس گوجه</strong><small>ترشی و گرمای معمولی</small></span>
+                <span class="option-price">بدون هزینه</span>
+              </label>
+              <label class="option-card compact-card sauce-card">
+                <input type="radio" name="sauce" value="white">
+                <span class="sauce-swatch sauce-swatch--white" aria-hidden="true"></span>
+                <span class="option-copy"><strong>سس شیر</strong><small>نرم و خامه‌ای</small></span>
+                <span class="option-price">+۲۵٬۰۰۰ <small>تومان</small></span>
+              </label>
+              <label class="option-card compact-card sauce-card">
+                <input type="radio" name="sauce" value="pesto">
+                <span class="sauce-swatch sauce-swatch--pesto" aria-hidden="true"></span>
+                <span class="option-copy"><strong>سس پستو</strong><small>ریحان و مغزها</small></span>
+                <span class="option-price">+۴۵٬۰۰۰ <small>تومان</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="option-group">
+            <legend><span class="step-number">۰۳</span> پنیر</legend>
+            <div class="compact-options cheese-options">
+              <label class="option-card compact-card">
+                <input type="radio" name="cheese" value="mozzarella" checked>
+                <span class="option-copy"><strong>موتزارلا</strong><small>کششی و ملایم</small></span>
+                <span class="option-price">بدون هزینه</span>
+              </label>
+              <label class="option-card compact-card">
+                <input type="radio" name="cheese" value="blend">
+                <span class="option-copy"><strong>موتزارلا و چدار</strong><small>کششی و غنی‌تر</small></span>
+                <span class="option-price">+۳۵٬۰۰۰ <small>تومان</small></span>
+              </label>
+              <label class="option-card compact-card">
+                <input type="radio" name="cheese" value="none">
+                <span class="option-copy"><strong>بدون پنیر</strong><small>فقط سس و مواد انتخابی</small></span>
+                <span class="option-price">بدون هزینه</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="option-group toppings-group">
+            <legend><span class="step-number">۰۴</span> مواد دلخواه <small>هر تعداد که دوست داری</small></legend>
+            <div class="topping-options">
+              <label class="option-card topping-card">
+                <input type="checkbox" name="toppings" value="pepperoni" checked>
+                <span class="topping-swatch topping-swatch--pepperoni" aria-hidden="true"></span>
+                <span class="option-copy"><strong>پپرونی</strong></span>
+                <span class="option-price">+۴۵٬۰۰۰ <small>تومان</small></span>
+                <span class="checkmark" aria-hidden="true">✓</span>
+              </label>
+              <label class="option-card topping-card">
+                <input type="checkbox" name="toppings" value="mushroom" checked>
+                <span class="topping-swatch topping-swatch--mushroom" aria-hidden="true"></span>
+                <span class="option-copy"><strong>قارچ</strong></span>
+                <span class="option-price">+۳۰٬۰۰۰ <small>تومان</small></span>
+                <span class="checkmark" aria-hidden="true">✓</span>
+              </label>
+              <label class="option-card topping-card">
+                <input type="checkbox" name="toppings" value="pepper">
+                <span class="topping-swatch topping-swatch--pepper" aria-hidden="true"></span>
+                <span class="option-copy"><strong>فلفل دلمه‌ای</strong></span>
+                <span class="option-price">+۲۵٬۰۰۰ <small>تومان</small></span>
+                <span class="checkmark" aria-hidden="true">✓</span>
+              </label>
+              <label class="option-card topping-card">
+                <input type="checkbox" name="toppings" value="olive">
+                <span class="topping-swatch topping-swatch--olive" aria-hidden="true"></span>
+                <span class="option-copy"><strong>زیتون</strong></span>
+                <span class="option-price">+۲۵٬۰۰۰ <small>تومان</small></span>
+                <span class="checkmark" aria-hidden="true">✓</span>
+              </label>
+              <label class="option-card topping-card">
+                <input type="checkbox" name="toppings" value="corn">
+                <span class="topping-swatch topping-swatch--corn" aria-hidden="true"></span>
+                <span class="option-copy"><strong>ذرت</strong></span>
+                <span class="option-price">+۲۰٬۰۰۰ <small>تومان</small></span>
+                <span class="checkmark" aria-hidden="true">✓</span>
+              </label>
+              <label class="option-card topping-card">
+                <input type="checkbox" name="toppings" value="jalapeno">
+                <span class="topping-swatch topping-swatch--jalapeno" aria-hidden="true"></span>
+                <span class="option-copy"><strong>هالوپینو</strong></span>
+                <span class="option-price">+۲۵٬۰۰۰ <small>تومان</small></span>
+                <span class="checkmark" aria-hidden="true">✓</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="quantity-row">
+            <div><strong>چند تا پیتزا؟</strong><small>حداکثر ۶ تا در هر سفارش</small></div>
+            <div class="stepper" role="group" aria-label="تعداد پیتزا">
+              <button type="button" id="quantity-minus" data-quantity="-1" aria-label="کاهش تعداد">−</button>
+              <output id="quantity-value" aria-live="polite">۱</output>
+              <button type="button" id="quantity-plus" data-quantity="1" aria-label="افزایش تعداد">+</button>
+            </div>
+          </div>
+        </form>
+
+        <section class="pizza-stage" aria-label="پیش‌نمایش سه‌بعدی زندهٔ پیتزا">
+          <div class="stage-topline"><span><i aria-hidden="true"></i> صحنهٔ زندهٔ سه‌بعدی</span><span id="preview-size">۳۰ سانتی‌متر</span></div>
+          <div class="pizza-art" id="pizza-art" data-size="medium" data-dough="classic" data-sauce="tomato" data-cheese="mozzarella" data-scene="poster">
+            <div class="stage-aura" aria-hidden="true"></div>
+            <img class="pizza-poster" id="pizza-poster" src="./assets/img/pizza-poster.webp" alt="" width="1024" height="1024" fetchpriority="high">
+            <canvas id="pizza-canvas" width="1024" height="1024" aria-hidden="true"></canvas>
+            <svg id="pizza-svg" viewBox="0 0 520 520" role="img" aria-labelledby="pizza-art-title pizza-art-description">
+              <title id="pizza-art-title">پیتزای متوسط با پپرونی و قارچ</title>
+              <desc id="pizza-art-description">پیش‌نمایش پیتزای ساخته‌شده با انتخاب‌های فعلی کاربر.</desc>
+              <defs>
+                <radialGradient id="crust-fill" cx="42%" cy="35%" r="70%"><stop offset="0" stop-color="#f7d995"/><stop offset=".68" stop-color="#e8b85f"/><stop offset="1" stop-color="#b96b2e"/></radialGradient>
+                <radialGradient id="tomato-fill" cx="40%" cy="34%" r="72%"><stop stop-color="#df6040"/><stop offset="1" stop-color="#a62e22"/></radialGradient>
+                <radialGradient id="white-fill" cx="40%" cy="34%" r="72%"><stop stop-color="#fff0cf"/><stop offset="1" stop-color="#d9b982"/></radialGradient>
+                <radialGradient id="pesto-fill" cx="40%" cy="34%" r="72%"><stop stop-color="#8eaa54"/><stop offset="1" stop-color="#456831"/></radialGradient>
+                <radialGradient id="cheese-fill" cx="38%" cy="32%" r="75%"><stop stop-color="#fff0a8"/><stop offset=".62" stop-color="#f4cf68"/><stop offset="1" stop-color="#dca544"/></radialGradient>
+                <radialGradient id="pepperoni-fill" cx="35%" cy="30%" r="75%"><stop stop-color="#d85a43"/><stop offset="1" stop-color="#8f281f"/></radialGradient>
+                <filter id="pizza-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".38"/></filter>
+              </defs>
+              <ellipse cx="260" cy="448" rx="176" ry="24" fill="#000" opacity=".16"/>
+              <g id="pizza-scale" filter="url(#pizza-shadow)">
+                <g id="dough-layer">
+                  <circle cx="260" cy="252" r="207" fill="url(#crust-fill)"/>
+                  <circle cx="260" cy="252" r="195" fill="none" stroke="#9d562b" stroke-width="3" opacity=".38"/>
+                  <g fill="#9d562b" opacity=".32">
+                    <ellipse cx="137" cy="151" rx="12" ry="6" transform="rotate(-35 137 151)"/><ellipse cx="362" cy="128" rx="10" ry="5" transform="rotate(22 362 128)"/>
+                    <ellipse cx="415" cy="270" rx="11" ry="6" transform="rotate(70 415 270)"/><ellipse cx="337" cy="412" rx="13" ry="6" transform="rotate(-24 337 412)"/>
+                    <ellipse cx="121" cy="333" rx="12" ry="6" transform="rotate(28 121 333)"/><ellipse cx="176" cy="87" rx="8" ry="4" transform="rotate(12 176 87)"/>
+                  </g>
+                </g>
+                <circle id="stuffed-crust" cx="260" cy="252" r="193" fill="none" stroke="#f7d57e" stroke-width="19" stroke-dasharray="3 14" stroke-linecap="round" hidden/>
+                <circle id="sauce-layer" cx="260" cy="252" r="180" fill="url(#tomato-fill)"/>
+                <g id="cheese-layer">
+                  <circle cx="260" cy="252" r="171" fill="url(#cheese-fill)" opacity=".94"/>
+                  <path d="M135 185c24-32 70-45 105-30 27 12 36 4 62-8 39-18 88 4 104 34 17 32-1 53 18 82 20 31-2 70-31 87-25 15-37 36-71 33-38-3-54 20-89 8-38-13-76-7-95-39-18-29-7-58-25-84-19-28-4-62 22-83Z" fill="#ffe9a0" opacity=".56"/>
+                  <g fill="#c98936" opacity=".34"><circle cx="175" cy="217" r="8"/><circle cx="318" cy="192" r="6"/><circle cx="357" cy="318" r="9"/><circle cx="215" cy="355" r="7"/><circle cx="278" cy="281" r="5"/></g>
+                </g>
+                <g id="cheese-blend-layer" fill="#e8a33c" opacity=".58" hidden>
+                  <path d="M128 207c26-27 56-34 86-19l-12 36-82 16Z"/><path d="M285 138c41-13 81 10 87 42l-45 19-37-42Z"/>
+                  <path d="M322 299c35-16 78 5 82 39l-48 31-41-45Z"/><path d="M162 327c28-21 68-12 82 15l-34 42-61-25Z"/>
+                </g>
+                <g id="topping-pepperoni">
+                  <g transform="translate(178 169)"><circle r="31" fill="url(#pepperoni-fill)"/><circle r="24" fill="none" stroke="#ef8060" stroke-width="2" opacity=".42"/><g fill="#f3a074" opacity=".7"><circle cx="-9" cy="-7" r="3"/><circle cx="9" cy="4" r="2.5"/><circle cx="-4" cy="13" r="2"/></g></g>
+                  <g transform="translate(318 157)"><circle r="29" fill="url(#pepperoni-fill)"/><circle r="22" fill="none" stroke="#ef8060" stroke-width="2" opacity=".42"/><g fill="#f3a074" opacity=".7"><circle cx="-8" cy="-6" r="3"/><circle cx="8" cy="-8" r="2"/><circle cx="5" cy="11" r="2.5"/></g></g>
+                  <g transform="translate(240 254)"><circle r="32" fill="url(#pepperoni-fill)"/><circle r="24" fill="none" stroke="#ef8060" stroke-width="2" opacity=".42"/><g fill="#f3a074" opacity=".7"><circle cx="-10" cy="-4" r="3"/><circle cx="7" cy="-10" r="2.5"/><circle cx="6" cy="12" r="3"/></g></g>
+                  <g transform="translate(350 285)"><circle r="30" fill="url(#pepperoni-fill)"/><circle r="23" fill="none" stroke="#ef8060" stroke-width="2" opacity=".42"/><g fill="#f3a074" opacity=".7"><circle cx="-7" cy="-8" r="3"/><circle cx="10" cy="2" r="2.5"/><circle cx="-3" cy="12" r="2"/></g></g>
+                  <g transform="translate(173 335)"><circle r="29" fill="url(#pepperoni-fill)"/><circle r="22" fill="none" stroke="#ef8060" stroke-width="2" opacity=".42"/><g fill="#f3a074" opacity=".7"><circle cx="-8" cy="-5" r="3"/><circle cx="8" cy="7" r="2.5"/></g></g>
+                  <g transform="translate(278 372)"><circle r="27" fill="url(#pepperoni-fill)"/><circle r="20" fill="none" stroke="#ef8060" stroke-width="2" opacity=".42"/><g fill="#f3a074" opacity=".7"><circle cx="-6" cy="-7" r="2.5"/><circle cx="8" cy="5" r="2"/></g></g>
+                </g>
+                <g id="topping-mushroom" fill="#eadcc2" stroke="#b99d77" stroke-width="2">
+                  <g transform="translate(206 209) rotate(-18)"><path d="M-24 2c0-22 48-22 48 0-12 7-35 7-48 0Z"/><path d="M-5 6h10l4 24H-9Z"/><path d="M-17 0c7-8 25-8 34 0" fill="none"/></g>
+                  <g transform="translate(365 222) rotate(24)"><path d="M-21 2c0-20 42-20 42 0-10 6-31 6-42 0Z"/><path d="M-4 6h9l3 21H-7Z"/><path d="M-15 0c6-7 23-7 30 0" fill="none"/></g>
+                  <g transform="translate(295 320) rotate(-12)"><path d="M-24 2c0-22 48-22 48 0-12 7-35 7-48 0Z"/><path d="M-5 6h10l4 24H-9Z"/><path d="M-17 0c7-8 25-8 34 0" fill="none"/></g>
+                  <g transform="translate(218 372) rotate(32)"><path d="M-20 2c0-19 40-19 40 0-10 6-30 6-40 0Z"/><path d="M-4 6h9l3 21H-7Z"/></g>
+                </g>
+                <g id="topping-pepper" fill="none" stroke="#4e8b43" stroke-width="12" stroke-linecap="round" hidden>
+                  <path d="M151 252c8-22 38-22 46 0"/><path d="M273 194c8-22 38-22 46 0"/><path d="M315 350c8-22 38-22 46 0"/><path d="M186 310c8-22 38-22 46 0"/>
+                </g>
+                <g id="topping-olive" fill="none" stroke="#352a25" stroke-width="8" hidden>
+                  <circle cx="186" cy="190" r="15"/><circle cx="338" cy="240" r="14"/><circle cx="245" cy="338" r="16"/><circle cx="374" cy="334" r="13"/><circle cx="149" cy="304" r="12"/><circle cx="283" cy="399" r="12"/>
+                </g>
+                <g id="topping-corn" fill="#ffd35c" stroke="#dda52e" stroke-width="1.5" hidden>
+                  <ellipse cx="169" cy="228" rx="7" ry="11" transform="rotate(25 169 228)"/><ellipse cx="190" cy="239" rx="7" ry="11" transform="rotate(-15 190 239)"/>
+                  <ellipse cx="283" cy="172" rx="7" ry="11" transform="rotate(35 283 172)"/><ellipse cx="307" cy="184" rx="7" ry="11" transform="rotate(-20 307 184)"/>
+                  <ellipse cx="344" cy="301" rx="7" ry="11" transform="rotate(20 344 301)"/><ellipse cx="363" cy="312" rx="7" ry="11" transform="rotate(-30 363 312)"/>
+                  <ellipse cx="221" cy="326" rx="7" ry="11" transform="rotate(40 221 326)"/><ellipse cx="239" cy="339" rx="7" ry="11" transform="rotate(-10 239 339)"/>
+                  <ellipse cx="261" cy="391" rx="7" ry="11" transform="rotate(15 261 391)"/><ellipse cx="281" cy="381" rx="7" ry="11" transform="rotate(-25 281 381)"/>
+                </g>
+                <g id="topping-jalapeno" fill="#72a84c" stroke="#3f7434" stroke-width="3" hidden>
+                  <g transform="translate(204 276) rotate(-20)"><ellipse rx="22" ry="15" fill="none" stroke-width="9"/><ellipse rx="8" ry="4" fill="#d7dd8b" stroke="none"/><path d="M-4-3 3 3M3-3-3 3" stroke="#f3e5a5" stroke-width="2"/></g>
+                  <g transform="translate(329 205) rotate(25)"><ellipse rx="21" ry="14" fill="none" stroke-width="9"/><ellipse rx="7" ry="4" fill="#d7dd8b" stroke="none"/><path d="M-4-3 3 3M3-3-3 3" stroke="#f3e5a5" stroke-width="2"/></g>
+                  <g transform="translate(300 372) rotate(-12)"><ellipse rx="22" ry="15" fill="none" stroke-width="9"/><ellipse rx="8" ry="4" fill="#d7dd8b" stroke="none"/><path d="M-4-3 3 3M3-3-3 3" stroke="#f3e5a5" stroke-width="2"/></g>
+                  <g transform="translate(159 352) rotate(30)"><ellipse rx="19" ry="13" fill="none" stroke-width="8"/><ellipse rx="7" ry="3" fill="#d7dd8b" stroke="none"/></g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="stage-caption">
+            <span class="stage-pill" id="preview-dough">خمیر کلاسیک</span>
+            <span class="stage-pill" id="preview-toppings">پپرونی، قارچ</span>
+          </div>
+          <p class="stage-help"><span aria-hidden="true">↔</span> برای دیدن زاویهٔ دیگر، پیتزا را بکش</p>
+          <p class="sr-only" id="pizza-description" aria-live="polite"></p>
+        </section>
+
+        <aside class="order-summary" id="summary" aria-labelledby="summary-title">
+          <div class="summary-heading"><span>پیتزای تو</span><span class="summary-count" id="summary-count">۱ عدد</span></div>
+          <p class="summary-eyebrow">هر انتخاب، همین‌جا حساب می‌شود</p>
+          <h2 id="summary-title">جزئیات و قیمت</h2>
+          <ul class="price-lines" id="price-lines"></ul>
+          <div class="unit-price"><span>قیمت هر پیتزا</span><strong id="unit-total">۴۳۴٬۰۰۰ <small>تومان</small></strong></div>
+          <div class="summary-total">
+            <span>جمع سفارش</span>
+            <output id="order-total" aria-live="polite" aria-atomic="true">۴۳۴٬۰۰۰ <small>تومان</small></output>
+          </div>
+          <button class="primary-button" id="order-button" type="button">سفارش این پیتزا <span aria-hidden="true">←</span></button>
+          <p class="demo-notice"><span aria-hidden="true">i</span> این یک سفارش نمایشی است؛ پرداخت یا ارسال واقعی انجام نمی‌شود.</p>
+          <div class="summary-footnote"><span aria-hidden="true">✓</span> قیمت با هر انتخاب، همان لحظه حساب می‌شود.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="builder-notes" aria-label="راهنمای ساخت پیتزا">
+      <div><span>۰۱</span><strong>پایه را انتخاب کن</strong><p>اندازه و نوع خمیر، طعم و اندازهٔ پیتزای تو را مشخص می‌کند.</p></div>
+      <div><span>۰۲</span><strong>طعم خودت را بساز</strong><p>سس، پنیر و مواد دلخواهت را روی پیتزا بچین.</p></div>
+      <div><span>۰۳</span><strong>قیمت را ببین و سفارش بده</strong><p>جزئیات هزینه همیشه باز است و قبل از تأیید یک بار مرور می‌شود.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="#builder" aria-label="پیتزاپز، بازگشت به ساخت پیتزا"><span>پیتزاپز</span></a>
+    <p>اینجا فقط پیتزا داریم؛ اما هر کدام یک ترکیب تازه.</p>
+    <a class="demo-return-footer" href="/#demos">بازگشت به صفحه اصلی ↗</a>
+  </footer>
+
+  <div class="mobile-order-bar">
+    <div><span>جمع سفارش</span><strong id="mobile-total">۴۳۴٬۰۰۰ <small>تومان</small></strong></div>
+    <button type="button" data-open-order>سفارش پیتزا <span aria-hidden="true">←</span></button>
+  </div>
+
+  <dialog id="order-dialog" aria-labelledby="order-title">
+    <div class="dialog-shell">
+      <div class="dialog-topline"><span>پیتزاپز / سفارش نمایشی</span><button class="dialog-close" id="dialog-close" type="button" aria-label="بستن پنجره">×</button></div>
+
+      <div id="customer-view">
+        <p class="dialog-eyebrow">یک قدم تا رسید نمایشی</p>
+        <h2 id="order-title">اطلاعات سفارش</h2>
+        <p class="dialog-lead">برای امتحان کردن جریان سفارش، اطلاعات ساختگی وارد کن. هیچ داده‌ای ذخیره یا ارسال نمی‌شود.</p>
+        <div class="dialog-order-preview" id="dialog-order-preview"></div>
+        <form id="customer-form" novalidate>
+          <label class="field" for="customer-name">نام نمایشی<input id="customer-name" name="name" type="text" maxlength="80" autocomplete="off" required aria-describedby="customer-name-error"><span class="field-error" id="customer-name-error"></span></label>
+          <label class="field" for="customer-phone">شمارهٔ همراه آزمایشی<input id="customer-phone" name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="off" required aria-describedby="customer-phone-error"><span class="field-error" id="customer-phone-error"></span></label>
+          <p class="demo-notice">این فرم صرفاً برای نمایش است. سفارش، پرداخت، آماده‌سازی یا ارسال واقعی ندارد.</p>
+          <button class="primary-button full-width" type="submit">مرور سفارش <span aria-hidden="true">←</span></button>
+        </form>
+      </div>
+
+      <div id="review-view" hidden>
+        <p class="dialog-eyebrow">یک نگاه آخر</p>
+        <h2 id="review-title">سفارشت را مرور کن</h2>
+        <div class="review-card">
+          <h3>پیتزای ساخته‌شده</h3>
+          <ul id="review-lines"></ul>
+          <p id="review-contact" class="review-contact"></p>
+          <div class="review-total"><span>مجموع سفارش نمایشی</span><strong id="review-total"></strong></div>
+        </div>
+        <p class="demo-notice">با تأیید، فقط یک رسید نمایشی ساخته می‌شود؛ هیچ پرداخت، ارسال یا ذخیره‌سازی انجام نمی‌شود.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="edit-order" type="button">ویرایش اطلاعات</button>
+          <button class="primary-button" id="confirm-order" type="button">تأیید سفارش نمایشی</button>
+        </div>
+      </div>
+
+      <div id="success-view" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <p class="dialog-eyebrow">رسید نمایشی</p>
+        <h2 id="success-title">پیتزای تو آمادهٔ ثبت شد!</h2>
+        <p>این رسید فقط برای نمایش طراحی شده است. هیچ سفارش واقعی به آشپزخانه ارسال نشده.</p>
+        <div class="receipt">
+          <span>پیتزای تو</span>
+          <strong id="receipt-pizza"></strong>
+          <span>مجموع</span>
+          <strong id="receipt-total"></strong>
+        </div>
+        <button class="primary-button full-width" type="button" data-close-dialog>بستن رسید</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript-note">برای دیدن قیمت زنده و ثبت سفارش نمایشی، جاوااسکریپت مرورگرت را فعال کن.</p></noscript>
+</body>
+</html>

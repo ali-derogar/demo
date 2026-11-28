@@ -5,7 +5,7 @@ export interface ProjectVisual {
   foreground: string;
   muted: string;
   image: string;
-  layout: 'editorial' | 'athletic' | 'automotive' | 'retail' | 'cafe' | 'travel' | 'craft' | 'festival' | 'finance' | 'boutique' | 'aesthetic' | 'streetwear';
+  layout: 'editorial' | 'athletic' | 'automotive' | 'retail' | 'cafe' | 'travel' | 'craft' | 'festival' | 'finance' | 'boutique' | 'aesthetic' | 'streetwear' | 'pizza';
 }
 
 export interface DemoProject {
@@ -65,6 +65,21 @@ export const projects: DemoProject[] = [
     highlights: ['ویترین سه‌بعدی تعاملی', 'جست‌وجو و علاقه‌مندی', 'ذخیرهٔ سبد خرید', 'سفارش نمایشی'],
     accent: '#dc86aa',
     visual: { surface: '#fff8f4', foreground: '#522a46', muted: '#826776', image: '/demos/roban/assets/img/hero-01.webp', layout: 'boutique' },
+  },
+  {
+    id: 'pizza',
+    title: 'پیتزاپز؛ پیتزا به سلیقهٔ تو',
+    tagline: 'ساخت پیتزا با قیمت زنده و سفارش نمایشی',
+    description: 'یک پیتزاپز که فقط کارش پیتزاست؛ اندازه، خمیر، سس، پنیر و مواد دلخواه را انتخاب کن، پیتزا را زنده ببین و قیمت را بر اساس همان انتخاب‌ها حساب کن.',
+    category: 'food', categoryLabel: 'رستوران و فست‌فود',
+    preview: '/images/previews/pizza.webp',
+    previewAlt: 'رابط روشن پیتزاپز با پیتزای سه‌بعدی روی بشقاب سرامیکی، انتخاب مواد و خلاصهٔ قیمت زنده',
+    url: '/demos/pizza/',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
+    keywords: ['پیتزا', 'پیتزاپز', 'فست فود', 'رستوران', 'ساخت پیتزا', 'پپرونی', 'قارچ', 'پنیر', 'خمیر', 'سس', 'قیمت زنده', 'سفارش نمایشی', 'سه‌بعدی', 'pizza'],
+    highlights: ['پیتزای سه‌بعدی با مواد قابل تغییر', 'چرخاندن زندهٔ پیتزا', 'محاسبهٔ قیمت بر اساس انتخاب‌ها', 'سفارش نمایشی با مرور و تأیید'],
+    accent: '#c94732',
+    visual: { surface: '#f3eee5', foreground: '#241b16', muted: '#786a5f', image: '/demos/pizza/assets/img/pizza-poster.webp', layout: 'pizza' },
   },
   {
     id: 'nabz',

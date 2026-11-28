@@ -1191,6 +1191,42 @@
     "format": "webp"
   },
   {
+    "out": "public/demos/pizza/assets/img/pizza-poster.webp",
+    "file": "pizza-poster.webp",
+    "demo": "pizza",
+    "title": "پوستر رندرشدهٔ پیتزای سه‌بعدی پیتزاپز",
+    "artist": "persianbotyar; three.js authors",
+    "origin": "rendered",
+    "generator": "scripts/render-pizza-poster.mjs",
+    "derivedFrom": [
+      "scripts/pizza-scene.js",
+      "public/demos/pizza/builder.js"
+    ],
+    "method": "Procedural Three.js scene rendered in headless Chromium with WebGL",
+    "sources": [
+      {
+        "path": "scripts/pizza-scene.js",
+        "origin": "original",
+        "generator": "scripts/pizza-scene.js",
+        "artist": "persianbotyar",
+        "license": "MIT"
+      },
+      {
+        "path": "node_modules/three/LICENSE",
+        "origin": "original",
+        "artist": "three.js authors",
+        "license": "MIT",
+        "source": "Three.js, bundled locally"
+      }
+    ],
+    "license": "MIT",
+    "source": "",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 108204,
+    "format": "webp"
+  },
+  {
     "out": "public/demos/roban/assets/img/bag-01.webp",
     "file": "bag-01.webp",
     "demo": "roban",
@@ -3104,6 +3140,55 @@
     "width": 1200,
     "height": 800,
     "bytes": 74356,
+    "format": "webp",
+    "generator": "scripts/generate-previews.mjs"
+  },
+  {
+    "out": "public/images/previews/pizza.webp",
+    "file": "pizza.webp",
+    "demo": "pizza",
+    "title": "طرح گرافیکی رابط پیتزاپز",
+    "artist": "persianbotyar (layout); persianbotyar; three.js authors",
+    "license": "MIT",
+    "origin": "rendered",
+    "derivedFrom": [
+      "public/demos/pizza/assets/img/pizza-poster.webp"
+    ],
+    "sources": [
+      {
+        "path": "/demos/pizza/assets/img/pizza-poster.webp",
+        "file": "img/pizza-poster.webp",
+        "title": "پوستر رندرشدهٔ پیتزای سه‌بعدی پیتزاپز",
+        "artist": "persianbotyar; three.js authors",
+        "origin": "rendered",
+        "generator": "scripts/render-pizza-poster.mjs",
+        "method": "Procedural Three.js scene rendered in headless Chromium with WebGL",
+        "derivedFrom": [
+          "scripts/pizza-scene.js",
+          "public/demos/pizza/builder.js"
+        ],
+        "sources": [
+          {
+            "path": "scripts/pizza-scene.js",
+            "origin": "original",
+            "generator": "scripts/pizza-scene.js",
+            "artist": "persianbotyar",
+            "license": "MIT"
+          },
+          {
+            "path": "node_modules/three/LICENSE",
+            "origin": "original",
+            "artist": "three.js authors",
+            "license": "MIT",
+            "source": "Three.js, bundled locally"
+          }
+        ],
+        "license": "MIT"
+      }
+    ],
+    "width": 1200,
+    "height": 800,
+    "bytes": 38004,
     "format": "webp",
     "generator": "scripts/generate-previews.mjs"
   },

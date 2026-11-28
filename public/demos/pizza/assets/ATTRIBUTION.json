@@ -1,0 +1,31 @@
+[
+  {
+    "file": "img/pizza-poster.webp",
+    "title": "پوستر رندرشدهٔ پیتزای سه‌بعدی پیتزاپز",
+    "artist": "persianbotyar; three.js authors",
+    "origin": "rendered",
+    "generator": "scripts/render-pizza-poster.mjs",
+    "method": "Procedural Three.js scene rendered in headless Chromium with WebGL",
+    "derivedFrom": [
+      "scripts/pizza-scene.js",
+      "public/demos/pizza/builder.js"
+    ],
+    "sources": [
+      {
+        "path": "scripts/pizza-scene.js",
+        "origin": "original",
+        "generator": "scripts/pizza-scene.js",
+        "artist": "persianbotyar",
+        "license": "MIT"
+      },
+      {
+        "path": "node_modules/three/LICENSE",
+        "origin": "original",
+        "artist": "three.js authors",
+        "license": "MIT",
+        "source": "Three.js, bundled locally"
+      }
+    ],
+    "license": "MIT"
+  }
+]

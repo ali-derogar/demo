@@ -33,10 +33,16 @@ The Roban implementation session had no browser available through the browser to
 image inspection, automated tests, TypeScript and production checks were completed; actual browser
 paint, touch, keyboard trapping and device-level visual/FPS verification remain to be performed.
 
-Aura is registered as project four. Its tests cover Tehran midnight and Persian dates, unavailable and
+Pizza is registered as project three, between Roban and Nabz. Its tests cover exact size/base/extras
+pricing, quantity limits, forged and duplicate options, SVG and summary synchronization, Persian and
+Arabic phone validation, review/edit/confirmation, focus return and the absence of persistence or
+network requests. The authored preview reuses the demo SVG and pricing model. JSDOM does not establish
+browser paint, native dialog trapping or mobile touch quality.
+
+Aura is registered as project six. Its tests cover Tehran midnight and Persian dates, unavailable and
 forged slots, selection changes, booking validation/review/edit/confirmation, focus return and the
 mobile menu. Sculpture checks project every real vertex through desktop and phone cameras at the
 rotation limits. Renderer-stub checks cover offscreen/background/dialog suspension, reduced-motion
 on-demand drawing, context recovery, unavailable WebGL and cleanup. These tests do not establish
 browser paint, native dialog trapping, mobile FPS or actual touch quality. The browser tool had no
-available browser in this implementation session, so real-browser visual/device verification remains.
+available browser in that implementation session, so real-browser visual/device verification remains.
